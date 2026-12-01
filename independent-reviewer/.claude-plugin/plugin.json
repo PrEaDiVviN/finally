@@ -1,0 +1,5 @@
+{
+    "name": "independent-reviewer",
+    "description": "Carry our an independent review of all the changes since last commit",
+    "version": "1.0.1"
+}

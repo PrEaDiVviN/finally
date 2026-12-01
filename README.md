@@ -1,61 +1,49 @@
 # FinAlly — AI Trading Workstation
 
-A visually stunning AI-powered trading workstation that streams live market data, simulates portfolio trading, and integrates an LLM chat assistant that can analyze positions and execute trades via natural language.
+An AI-powered trading workstation that streams live market data, lets you trade a simulated $10k portfolio, and includes an LLM chat assistant that can analyze positions and execute trades for you. Built entirely by coding agents as the capstone for an agentic AI coding course.
 
-Built entirely by coding agents as a capstone project for an agentic AI coding course.
+## Stack
 
-## Features
+- **Frontend**: Next.js + TypeScript + Tailwind (static export)
+- **Backend**: FastAPI (Python, managed with `uv`), SSE price streaming
+- **Database**: SQLite, initialized lazily on first run
+- **AI**: `openai` library → OpenRouter, with structured outputs
+- **Market data**: built-in GBM simulator by default, or the Massive (Polygon.io) API
 
-- **Live price streaming** via SSE with green/red flash animations
-- **Simulated portfolio** — $10k virtual cash, market orders, instant fills
-- **Portfolio visualizations** — heatmap (treemap), P&L chart, positions table
-- **AI chat assistant** — analyzes holdings, suggests and auto-executes trades
-- **Watchlist management** — track tickers manually or via AI
-- **Dark terminal aesthetic** — Bloomberg-inspired, data-dense layout
+Everything runs in a single Docker container on port 8000.
 
-## Architecture
+## Status
 
-Single Docker container serving everything on port 8000:
+The market data component (`backend/app/market/`) is complete. The portfolio, chat, frontend and Docker setup are still being built. See [planning/PLAN.md](planning/PLAN.md) for the full spec.
 
-- **Frontend**: Next.js (static export) with TypeScript and Tailwind CSS
-- **Backend**: FastAPI (Python/uv) with SSE streaming
-- **Database**: SQLite with lazy initialization
-- **AI**: LiteLLM → OpenRouter (Cerebras inference) with structured outputs
-- **Market data**: Built-in GBM simulator (default) or Massive API (optional)
-
-## Quick Start
+## Getting Started
 
 ```bash
-# Clone and configure
-cp .env.example .env
-# Add your OPENROUTER_API_KEY to .env
+# Backend tests
+cd backend
+uv sync --dev
+uv run pytest
 
-# Run with Docker
+# Terminal demo of the market simulator
+uv run market_data_demo.py
+```
+
+Once the app is containerized:
+
+```bash
+cp .env.example .env   # add your OPENROUTER_API_KEY
 docker build -t finally .
 docker run -v finally-data:/app/db -p 8000:8000 --env-file .env finally
-
-# Open http://localhost:8000
+# open http://localhost:8000
 ```
 
 ## Environment Variables
 
 | Variable | Required | Description |
 |---|---|---|
-| `OPENROUTER_API_KEY` | Yes | OpenRouter API key for AI chat |
-| `MASSIVE_API_KEY` | No | Massive (Polygon.io) key for real market data; omit to use simulator |
-| `LLM_MOCK` | No | Set `true` for deterministic mock LLM responses (testing) |
-
-## Project Structure
-
-```
-finally/
-├── frontend/    # Next.js static export
-├── backend/     # FastAPI uv project
-├── planning/    # Project documentation and agent contracts
-├── test/        # Playwright E2E tests
-├── db/          # SQLite volume mount (runtime)
-└── scripts/     # Start/stop helpers
-```
+| `OPENROUTER_API_KEY` | Yes | API key for the AI chat |
+| `MASSIVE_API_KEY` | No | Real market data; leave empty to use the simulator |
+| `LLM_MOCK` | No | `true` for deterministic mock LLM responses (testing) |
 
 ## License
 

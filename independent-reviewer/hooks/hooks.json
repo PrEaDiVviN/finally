@@ -1,0 +1,14 @@
+{
+    "hooks": {
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "cd \"$CLAUDE_PROJECT_DIR\" && copilot -p \"Review all current uncommitted changes. Report only concrete bugs and high-confidence issues and write the report to planning/bugs.md\" --allow-all --silent"
+                    }
+                ]
+            }
+        ]
+    }
+}
